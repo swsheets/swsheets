@@ -219,9 +219,14 @@ defmodule EdgeBuilder.Controllers.VehicleControllerTest do
           }
         })
 
-      assert FlokiExt.element(conn, ".alert-danger")
-             |> FlokiExt.text() ==
-               "Faction should be at most 255 character(s)Portrait url should be at most 2048 character(s)Type should be at most 255 character(s)"
+      assert conn.resp_body
+             |> FlokiExt.find(".alert-danger li")
+             |> Enum.map(&FlokiExt.text/1)
+             |> Enum.sort() == [
+               "Faction should be at most 255 character(s)",
+               "Portrait url should be at most 2048 character(s)",
+               "Type should be at most 255 character(s)"
+             ]
     end
 
     it "doesn't create empty attacks or attachments" do
