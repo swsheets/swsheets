@@ -13,7 +13,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     timeout-minutes: 30
 
@@ -42,8 +42,8 @@ jobs:
           fetch-depth: 2
       - uses: erlef/setup-beam@v1
         with:
-          otp-version: 25
-          elixir-version: 1.17
+          otp-version: '27.3.4.20'
+          elixir-version: '1.17.3'
 
       - run: mix local.hex --force
       - run: mix local.rebar --force
